@@ -1,0 +1,515 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>بيوت الخليج | تنظيف وصيانة المكيفات</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;900&family=Almarai:wght@300;400;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --deep: #0B3B45;
+    --deep2: #0F4E5C;
+    --teal: #1B7A8C;
+    --gold: #D4A257;
+    --gold-light: #E9C583;
+    --cream: #F4EFE4;
+    --ink: #06242B;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    font-family:'Almarai', sans-serif;
+    background:var(--cream);
+    color:var(--ink);
+    overflow-x:hidden;
+  }
+  h1,h2,h3,.display{font-family:'Tajawal', sans-serif;}
+
+  /* ===== Header ===== */
+  header{
+    position:fixed;
+    top:0; right:0; left:0;
+    z-index:50;
+    background:rgba(11,59,69,0.92);
+    backdrop-filter:blur(6px);
+    padding:14px 20px;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+  }
+  .logo{
+    color:var(--cream);
+    font-weight:900;
+    font-size:20px;
+    letter-spacing:0.5px;
+  }
+  .logo span{color:var(--gold-light);}
+  .header-wa{
+    display:flex;
+    align-items:center;
+    gap:8px;
+    background:var(--gold);
+    color:var(--ink);
+    padding:9px 16px;
+    border-radius:30px;
+    font-weight:700;
+    font-size:14px;
+    text-decoration:none;
+    transition:transform .2s ease, box-shadow .2s ease;
+  }
+  .header-wa:hover{transform:translateY(-2px); box-shadow:0 8px 20px rgba(212,162,87,0.4);}
+
+  /* ===== Hero ===== */
+  .hero{
+    position:relative;
+    min-height:100svh;
+    background:radial-gradient(circle at 80% 10%, var(--deep2) 0%, var(--deep) 55%, var(--ink) 100%);
+    color:var(--cream);
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+    padding:120px 20px 100px;
+  }
+  .hero-inner{
+    display:flex;
+    flex-direction:column-reverse;
+    align-items:center;
+    gap:26px;
+    max-width:1100px;
+    width:100%;
+  }
+  .hero-visual{width:min(340px, 78vw);}
+  .hero-visual svg{width:100%; height:auto; display:block;}
+  @media (min-width:900px){
+    .hero-inner{
+      flex-direction:row;
+      text-align:right;
+      align-items:center;
+      justify-content:space-between;
+      gap:40px;
+    }
+    .hero-text{flex:1;}
+    .hero-visual{width:380px; flex-shrink:0;}
+    .hero h1, .hero p.sub{margin-right:0;}
+    .hero-ctas{justify-content:flex-start;}
+  }
+  .hero-eyebrow{
+    display:inline-block;
+    border:1px solid rgba(233,197,131,0.5);
+    color:var(--gold-light);
+    padding:6px 18px;
+    border-radius:30px;
+    font-size:13px;
+    letter-spacing:1px;
+    margin-bottom:22px;
+  }
+  .hero h1{
+    font-size:clamp(34px, 7vw, 64px);
+    font-weight:900;
+    line-height:1.25;
+    max-width:820px;
+  }
+  .hero h1 em{
+    font-style:normal;
+    color:var(--gold-light);
+    position:relative;
+  }
+  .hero p.sub{
+    margin-top:20px;
+    font-size:clamp(16px,2.2vw,20px);
+    color:#CFE3E6;
+    max-width:560px;
+    line-height:1.9;
+  }
+  .hero-ctas{
+    margin-top:38px;
+    display:flex;
+    gap:16px;
+    flex-wrap:wrap;
+    justify-content:center;
+  }
+  .btn-primary{
+    display:inline-flex;
+    align-items:center;
+    gap:10px;
+    background:linear-gradient(120deg, #2FBF71, #22A85F);
+    color:#fff;
+    font-weight:700;
+    font-size:17px;
+    padding:16px 30px;
+    border-radius:14px;
+    text-decoration:none;
+    box-shadow:0 14px 30px rgba(34,168,95,0.35);
+    transition:transform .2s ease;
+  }
+  .btn-primary:hover{transform:translateY(-3px);}
+  .btn-ghost{
+    display:inline-flex;
+    align-items:center;
+    color:var(--cream);
+    border:1px solid rgba(244,239,228,0.35);
+    padding:16px 26px;
+    border-radius:14px;
+    text-decoration:none;
+    font-weight:700;
+    font-size:16px;
+  }
+
+  /* waves */
+  .waves{position:absolute; bottom:-2px; left:0; right:0; line-height:0;}
+  .waves svg{width:100%; height:auto; display:block;}
+
+  /* ===== Offer strip ===== */
+  .offer{
+    background:linear-gradient(90deg, var(--gold), var(--gold-light));
+    color:var(--ink);
+    text-align:center;
+    padding:16px 16px;
+    font-weight:700;
+    font-size:clamp(14px,2vw,17px);
+    display:flex;
+    gap:10px;
+    justify-content:center;
+    flex-wrap:wrap;
+  }
+
+  section{padding:90px 20px;}
+  .section-inner{max-width:1080px; margin:0 auto;}
+  .eyebrow{
+    color:var(--teal);
+    font-weight:700;
+    font-size:14px;
+    letter-spacing:1px;
+    display:block;
+    margin-bottom:10px;
+  }
+  .section-title{
+    font-size:clamp(26px,4vw,38px);
+    font-weight:900;
+    color:var(--ink);
+    margin-bottom:14px;
+  }
+  .section-desc{
+    color:#3E5A5F;
+    font-size:16px;
+    max-width:620px;
+    line-height:1.9;
+    margin-bottom:50px;
+  }
+
+  /* ===== Services ===== */
+  .services-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit, minmax(240px,1fr));
+    gap:24px;
+  }
+  .service-card{
+    background:#fff;
+    border:1px solid #E4DCC8;
+    border-radius:20px;
+    padding:34px 26px;
+    position:relative;
+    transition:transform .25s ease, box-shadow .25s ease;
+  }
+  .service-card:hover{
+    transform:translateY(-6px);
+    box-shadow:0 20px 40px rgba(11,59,69,0.12);
+  }
+  .service-icon{
+    width:56px; height:56px;
+    border-radius:16px;
+    background:linear-gradient(135deg, var(--deep2), var(--teal));
+    display:flex; align-items:center; justify-content:center;
+    font-size:26px;
+    margin-bottom:20px;
+  }
+  .service-card h3{font-size:20px; margin-bottom:10px; color:var(--ink);}
+  .service-card p{color:#5B7378; font-size:14.5px; line-height:1.8;}
+
+  /* ===== AC Offer block ===== */
+  .ac-offer{
+    background:var(--deep);
+    border-radius:28px;
+    color:var(--cream);
+    padding:50px 36px;
+    display:grid;
+    grid-template-columns:1.2fr 1fr;
+    gap:40px;
+    align-items:center;
+    position:relative;
+    overflow:hidden;
+  }
+  .ac-offer::before{
+    content:"";
+    position:absolute;
+    inset:0;
+    background:radial-gradient(circle at 90% 90%, rgba(212,162,87,0.18), transparent 60%);
+  }
+  .ac-offer-text{position:relative; z-index:1;}
+  .ac-offer h3{font-size:clamp(22px,3vw,30px); margin-bottom:14px; font-weight:900;}
+  .ac-offer ul{margin:20px 0; padding:0; list-style:none;}
+  .ac-offer li{
+    display:flex; align-items:flex-start; gap:10px;
+    margin-bottom:12px; color:#D9E7E9; font-size:15px; line-height:1.7;
+  }
+  .ac-offer li::before{content:"✓"; color:var(--gold-light); font-weight:900;}
+  .price-card{
+    position:relative; z-index:1;
+    background:rgba(244,239,228,0.06);
+    border:1px solid rgba(244,239,228,0.2);
+    border-radius:22px;
+    padding:36px 24px;
+    text-align:center;
+  }
+  .price-card .price-tag{
+    font-size:15px; color:var(--gold-light); font-weight:700; margin-bottom:6px;
+  }
+  .price-card .price-num{
+    font-size:56px; font-weight:900; color:#fff; line-height:1;
+  }
+  .price-card .price-num span{font-size:20px; font-weight:700; color:var(--gold-light);}
+  .price-card .price-note{color:#BFD6D9; font-size:13.5px; margin-top:10px;}
+  .price-card .btn-primary{margin-top:22px; width:100%; justify-content:center;}
+
+  /* ===== Why us ===== */
+  .why-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit, minmax(220px,1fr));
+    gap:22px;
+  }
+  .why-item{
+    display:flex; gap:14px; align-items:flex-start;
+    background:#fff; border:1px solid #E4DCC8; border-radius:16px; padding:20px;
+  }
+  .why-item .n{
+    min-width:38px; height:38px; border-radius:10px;
+    background:var(--gold); color:var(--ink); font-weight:900;
+    display:flex; align-items:center; justify-content:center; font-size:15px;
+  }
+  .why-item p{font-size:14.5px; color:#3E5A5F; line-height:1.75;}
+  .why-item strong{display:block; color:var(--ink); margin-bottom:4px; font-size:15.5px;}
+
+  /* ===== Final CTA ===== */
+  .final-cta{
+    background:linear-gradient(140deg, var(--deep2), var(--deep));
+    color:var(--cream);
+    text-align:center;
+    border-radius:28px;
+    padding:60px 24px;
+    margin:0 20px;
+  }
+  .final-cta h2{font-size:clamp(24px,4vw,36px); font-weight:900; margin-bottom:14px;}
+  .final-cta p{color:#CFE3E6; margin-bottom:30px; font-size:16px;}
+
+  footer{
+    text-align:center;
+    padding:34px 20px;
+    color:#5B7378;
+    font-size:13.5px;
+  }
+
+  @media (max-width:760px){
+    .ac-offer{grid-template-columns:1fr;}
+  }
+
+  /* floating whatsapp */
+  .fab{
+    position:fixed;
+    bottom:22px; left:22px;
+    z-index:60;
+    background:#25D366;
+    width:60px; height:60px;
+    border-radius:50%;
+    display:flex; align-items:center; justify-content:center;
+    box-shadow:0 10px 26px rgba(37,211,102,0.45);
+    text-decoration:none;
+    animation:pulse 2.4s infinite;
+  }
+  @keyframes pulse{
+    0%{box-shadow:0 0 0 0 rgba(37,211,102,0.5);}
+    70%{box-shadow:0 0 0 16px rgba(37,211,102,0);}
+    100%{box-shadow:0 0 0 0 rgba(37,211,102,0);}
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    .fab{animation:none;}
+    *{transition:none !important;}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">بيوت <span>الخليج</span></div>
+  <a class="header-wa" href="https://wa.me/966509415282?text=مرحباً، أرغب بالاستفسار عن خدمات تنظيف المكيفات" target="_blank" rel="noopener">
+    واتساب الآن
+  </a>
+</header>
+
+<section class="hero">
+  <div class="hero-inner">
+    <div class="hero-text">
+      <span class="hero-eyebrow">صيانة وتنظيف مكيفات</span>
+      <h1>هواء بارد ونقي،<br><em>بضمان بيوت الخليج</em></h1>
+      <p class="sub">
+        فريق بيوت الخليج متخصص في تنظيف وتعقيم المكيفات من الداخل والخارج،
+        بمعدات احترافية ومواد آمنة تعيد لجهازك برودته وكفاءته الأصلية.
+      </p>
+      <div class="hero-ctas">
+        <a class="btn-primary" href="https://wa.me/966509415282?text=مرحباً، أرغب بحجز خدمة تنظيف مكيفات" target="_blank" rel="noopener">
+          💬 احجز عبر واتساب
+        </a>
+        <a class="btn-ghost" href="#services">تعرف على خدماتنا</a>
+      </div>
+    </div>
+
+    <div class="hero-visual">
+      <svg viewBox="0 0 400 300" xmlns="http://www.w3.org/2000/svg">
+        <rect x="60" y="60" width="280" height="80" rx="16" fill="#F4EFE4"/>
+        <rect x="60" y="60" width="280" height="80" rx="16" fill="none" stroke="#D4A257" stroke-width="2"/>
+        <rect x="80" y="80" width="90" height="40" rx="6" fill="#0F4E5C"/>
+        <rect x="86" y="86" width="78" height="5" rx="2.5" fill="#1B7A8C"/>
+        <rect x="86" y="96" width="78" height="5" rx="2.5" fill="#1B7A8C"/>
+        <rect x="86" y="106" width="78" height="5" rx="2.5" fill="#1B7A8C"/>
+        <circle cx="310" cy="100" r="10" fill="#D4A257"/>
+        <circle cx="310" cy="100" r="4" fill="#0B3B45"/>
+        <path d="M85 145 C110 175, 90 200, 100 230" stroke="#8FCBD6" stroke-width="6" fill="none" stroke-linecap="round" opacity="0.85"/>
+        <path d="M130 145 C150 180, 125 205, 140 240" stroke="#8FCBD6" stroke-width="6" fill="none" stroke-linecap="round" opacity="0.65"/>
+        <path d="M175 145 C195 175, 175 200, 185 230" stroke="#8FCBD6" stroke-width="6" fill="none" stroke-linecap="round" opacity="0.85"/>
+        <g opacity="0.9">
+          <path d="M255 175 h30 M262 168 l-7 7 7 7 M278 168 l7 7 -7 7" stroke="#E9C583" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+        </g>
+        <path d="M240 210 h60 M250 203 l-10 10 10 10 M270 203 l10 10 -10 10" stroke="#E9C583" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" fill="none" opacity="0.55"/>
+      </svg>
+    </div>
+  </div>
+
+  <div class="waves">
+    <svg viewBox="0 0 1440 120" preserveAspectRatio="none">
+      <path fill="#F4EFE4" d="M0,64 C240,110 480,10 720,40 C960,70 1200,110 1440,60 L1440,120 L0,120 Z"></path>
+    </svg>
+  </div>
+</section>
+
+<div class="offer">
+  🔥 عرض المكيفات: تنظيف المكيف بـ 25 ريال — يبدأ العرض من 6 مكيفات فأكثر
+</div>
+
+<section id="services">
+  <div class="section-inner">
+    <span class="eyebrow">خدماتنا</span>
+    <h2 class="section-title">كل ما يخص نظافة مكيفك</h2>
+    <p class="section-desc">نغطي كل احتياجات المكيف من الداخل والخارج بفريق مدرّب وأدوات متخصصة.</p>
+
+    <div class="services-grid">
+      <div class="service-card">
+        <div class="service-icon">❄️</div>
+        <h3>تنظيف المكيفات السبليت</h3>
+        <p>غسيل الوحدة الداخلية والخارجية بالكامل، وإزالة الأتربة المتراكمة لأداء تبريد أفضل.</p>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">🌬️</div>
+        <h3>غسيل الفلاتر والمبردات</h3>
+        <p>تنظيف عميق للفلاتر والمبردات لإزالة الروائح الكريهة وتحسين جودة الهواء داخل المنزل.</p>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">🧴</div>
+        <h3>تعقيم وتطهير</h3>
+        <p>استخدام مواد تعقيم معتمدة وآمنة، تخلصك من الجراثيم والبكتيريا دون أي أضرار على الجهاز.</p>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">🔧</div>
+        <h3>فحص وصيانة دورية</h3>
+        <p>فحص شامل لأداء التبريد وكفاءة الجهاز، مع نصائح للحفاظ عليه لأطول فترة ممكنة.</p>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">⚡</div>
+        <h3>خدمة سريعة ومرنة</h3>
+        <p>حجز سهل عبر واتساب، وفريق يصلك في الوقت المتفق عليه بدون تأخير أو مواعيد معلقة.</p>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">🏢</div>
+        <h3>تناسب المنازل والمكاتب</h3>
+        <p>خدمة تشمل الفلل والشقق والمكاتب بأعداد مكيفات مختلفة، بدءًا من العرض الخاص لـ6 مكيفات فأكثر.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="section-inner">
+    <div class="ac-offer">
+      <div class="ac-offer-text">
+        <span class="eyebrow" style="color:var(--gold-light);">عرض خاص</span>
+        <h3>تنظيف المكيفات بسعر لا يتكرر</h3>
+        <ul>
+          <li>25 ريال فقط لتنظيف كل مكيف</li>
+          <li>العرض يسري عند حجز 6 مكيفات فأكثر</li>
+          <li>فحص أولي مجاني لحالة الفلاتر والتبريد</li>
+          <li>مواعيد مرنة تناسب دوامك اليومي</li>
+        </ul>
+      </div>
+      <div class="price-card">
+        <div class="price-tag">تنظيف المكيف الواحد</div>
+        <div class="price-num">25<span> ريال</span></div>
+        <div class="price-note">يبدأ العرض من 6 مكيفات</div>
+        <a class="btn-primary" href="https://wa.me/966509415282?text=مرحباً، أرغب بالاستفادة من عرض تنظيف المكيفات (25 ريال)" target="_blank" rel="noopener">
+          احجز العرض الآن
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="section-inner">
+    <span class="eyebrow">لماذا بيوت الخليج</span>
+    <h2 class="section-title">ثقة تبنى بالتفاصيل</h2>
+    <div class="why-grid">
+      <div class="why-item">
+        <div class="n">١</div>
+        <p><strong>فريق مدرّب</strong>خبرة في تنظيف وصيانة المكيفات بأعلى معايير الجودة والسلامة.</p>
+      </div>
+      <div class="why-item">
+        <div class="n">٢</div>
+        <p><strong>مواد آمنة</strong>مواد تعقيم وتنظيف معتمدة لا تؤثر على صحة الأسرة أو الأجهزة.</p>
+      </div>
+      <div class="why-item">
+        <div class="n">٣</div>
+        <p><strong>التزام بالمواعيد</strong>نصل في الوقت المحدد دون تأخير أو إلغاء مفاجئ.</p>
+      </div>
+      <div class="why-item">
+        <div class="n">٤</div>
+        <p><strong>تواصل مباشر وسهل</strong>احجز واستفسر عبر واتساب بدون تعقيد أو انتظار على الهاتف.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="section-inner">
+    <div class="final-cta">
+      <h2>جاهزون نخدمك اليوم</h2>
+      <p>راسلنا الآن على واتساب وحدد موعدك المناسب لتنظيف المكيفات</p>
+      <a class="btn-primary" href="https://wa.me/966509415282?text=مرحباً، أرغب بحجز موعد" target="_blank" rel="noopener">
+        💬 تواصل عبر واتساب — 0509415282
+      </a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  جميع الحقوق محفوظة © بيوت الخليج 2026
+  <br>
+  <a href="https://wa.me/201099627016" target="_blank" rel="noopener" style="color:#5B7378; text-decoration:underline;">تصميم رضا جمال</a>
+</footer>
+
+<a class="fab" href="https://wa.me/966509415282" target="_blank" rel="noopener" aria-label="تواصل عبر واتساب">
+  <svg width="30" height="30" viewBox="0 0 24 24" fill="white"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.7.44 3.36 1.28 4.82L2 22l5.4-1.42a9.9 9.9 0 0 0 4.64 1.18h.01c5.46 0 9.9-4.45 9.9-9.91 0-2.65-1.03-5.14-2.9-7.01A9.87 9.87 0 0 0 12.04 2zm5.8 14.02c-.24.68-1.4 1.3-1.93 1.38-.5.08-1.12.11-1.8-.11-.42-.13-.95-.31-1.64-.6-2.9-1.25-4.79-4.16-4.94-4.36-.14-.2-1.18-1.57-1.18-3 0-1.42.75-2.12 1.01-2.41.27-.29.58-.36.78-.36.2 0 .39 0 .56.01.18.01.42-.07.65.5.24.6.83 2.05.9 2.2.07.15.12.32.02.52-.1.2-.15.32-.3.49-.15.17-.31.38-.44.51-.15.15-.3.31-.13.6.17.29.76 1.26 1.63 2.04 1.12 1 2.06 1.31 2.35 1.46.29.15.46.13.63-.08.17-.2.71-.83.9-1.11.19-.29.38-.24.63-.15.25.1 1.6.76 1.88.9.28.13.46.2.53.31.07.12.07.66-.17 1.34z"/></svg>
+</a>
+
+</body>
+</html>
